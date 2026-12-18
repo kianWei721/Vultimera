@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Vultimera · 深海蓝 + 冰川青 精密医疗影像设计系统 */
+  --cj-canvas: #060d1a;
+  --cj-surface: rgba(11, 22, 39, 0.72);
+  --cj-surface-solid: #0b1627;
+  --cj-elevated: rgba(8, 17, 32, 0.78);
+  --cj-border: rgba(148, 184, 218, 0.14);
+  --cj-border-strong: rgba(148, 184, 218, 0.26);
+  --cj-border-highlight: rgba(186, 230, 253, 0.16);
+  --cj-border-glow: rgba(56, 189, 248, 0.52);
+
+  --cj-text: #f1f5f9;
+  --cj-text-muted: #94a3b8;
+  --cj-text-subtle: #64748b;
+
+  --cj-accent: #38bdf8;
+  --cj-accent-soft: rgba(56, 189, 248, 0.12);
+  --cj-gold: #d6b682;
+  --cj-gold-soft: rgba(214, 182, 130, 0.14);
+
+  --cj-jade: #34d399;
+  --cj-jade-soft: rgba(52, 211, 153, 0.14);
+
+  --cj-warn: #fbbf24;
+  --cj-warn-soft: rgba(251, 191, 36, 0.14);
+
+  --cj-danger: #f87171;
+  --cj-danger-soft: rgba(248, 113, 113, 0.14);
+}
+
+html {
+  color-scheme: dark;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.cijing-serif {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 精密医疗影像坐标网格 ===== */
+.cijing-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 184, 218, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 184, 218, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 85% at 50% 42%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 85% at 50% 42%, #000 35%, transparent 100%);
+}
+
+/* ===== 克制精密毛玻璃表面 ===== */
+.cijing-glass,
+.cijing-surface {
+  background: var(--cj-surface);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--cj-border);
+  box-shadow:
+    inset 0 1px 0 var(--cj-border-highlight),
+    0 16px 40px rgba(2, 6, 16, 0.48);
+}
+
+/* 登录面板专属克制液态毛玻璃（透明通透且文字高可读） */
+.cijing-auth-glass {
+  background: linear-gradient(
+    160deg,
+    rgba(13, 25, 45, 0.68) 0%,
+    rgba(8, 16, 30, 0.74) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(148, 184, 218, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.14),
+    0 24px 64px rgba(2, 6, 16, 0.56);
+}
+
+.cijing-inset {
+  background: rgba(6, 13, 26, 0.66);
+  border: 1px solid rgba(148, 184, 218, 0.22);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.cijing-elevated {
+  background: rgba(10, 20, 36, 0.9);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+  border: 1px solid rgba(148, 184, 218, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.14),
+    0 24px 64px rgba(2, 6, 16, 0.62);
+}
+
+.cijing-tilt-card {
+  position: relative;
+  transition:
+    border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cijing-tilt-card:hover {
+  border-color: rgba(56, 189, 248, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.16),
+    0 16px 40px rgba(2, 6, 16, 0.52);
+}
+
+/* ===== 冰川青主行动按钮（克制精密，非廉价霓虹） ===== */
+.cijing-cta {
+  position: relative;
+  background: #38bdf8;
+  color: #041221;
+  border: 1px solid rgba(186, 230, 253, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 16px rgba(56, 189, 248, 0.2);
+  transition:
+    background-color 160ms ease,
+    transform 140ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 160ms ease,
+    opacity 160ms ease;
+}
+
+.cijing-cta:not(:disabled):hover {
+  background: #56c8fa;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 6px 22px rgba(56, 189, 248, 0.28);
+}
+
+.cijing-cta:not(:disabled):active {
+  transform: scale(0.99);
+}
+
+/* ===== 底层水晶光带克制液态漂移 ===== */
+@keyframes cijing-liquid-prism-flow {
+  0%, 100% {
+    transform: translate3d(-1%, -0.8%, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(1.4%, 1%, 0) scale(1.08);
+  }
+}
+
+.cijing-liquid-prism-flow {
+  animation: cijing-liquid-prism-flow 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ===== 面部精密激光扫描与拓扑渐显 ===== */
+@keyframes cijing-face-laser {
+  0%, 100% {
+    transform: translateY(6%);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(86%);
+    opacity: 1;
+  }
+}
+
+.cijing-face-laser-beam {
+  animation: cijing-face-laser 5.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cijing-mesh-reveal {
+  0%, 100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+.cijing-mesh-fade {
+  animation: cijing-mesh-reveal 5.4s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* ===== 长任务线性进度流光 ===== */
+@keyframes cijing-flow-line {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.cijing-dag-flow {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.25),
+    rgba(125, 211, 252, 0.95),
+    rgba(52, 211, 153, 0.8),
+    rgba(56, 189, 248, 0.25)
+  );
+  background-size: 200% 100%;
+  animation: cijing-flow-line 2.2s linear infinite;
+}
+
+.cijing-scan-beam {
+  display: none;
+}
+
+/* 细滚动条 */
+.cijing-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.cijing-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cijing-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 184, 218, 0.2);
+  border-radius: 999px;
+}
+
+.cijing-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 184, 218, 0.34);
+}
+
+.moto-admin-dot-field {
+  background-color: #060d1a;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 24% 18%, rgba(56, 189, 248, 0.1), transparent 62%),
+    radial-gradient(rgba(148, 184, 218, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cijing-dag-flow,
+  .cijing-face-laser-beam,
+  .cijing-liquid-prism-flow,
+  .cijing-mesh-fade {
+    animation: none !important;
+  }
+  .cijing-tilt-card,
+  .cijing-cta {
+    transition: none !important;
+    transform: none !important;
+  }
+}

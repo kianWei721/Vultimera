@@ -1,0 +1,51 @@
+{
+  "name": "vultimera",
+  "version": "0.1.0",
+  "description": "A multi-tenant studio for AI image workflows",
+  "license": "Apache-2.0",
+  "repository": "github:kianWei721/Vultimera",
+  "private": true,
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:web": "pnpm --filter @moto/web dev",
+    "dev:worker": "pnpm --filter @moto/worker dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @moto/db generate",
+    "db:migrate": "pnpm --filter @moto/db migrate",
+    "db:rls": "pnpm --filter @moto/db rls",
+    "seed:workflows": "pnpm --filter @moto/db seed:workflows",
+    "verify:domain": "node --experimental-strip-types --no-warnings verify-domain.mjs",
+    "verify:prompts": "tsx packages/db/scripts/verify-prompts.ts",
+    "check:assets": "node scripts/check-assets-budget.mjs",
+    "test:credits": "tsx tests/credits/run.ts",
+    "test:isolation": "tsx tests/isolation/run.ts",
+    "test:e2e": "tsx tests/e2e/run.ts",
+    "test:load": "tsx tests/load/run.ts",
+    "check": "pnpm typecheck && pnpm test && pnpm verify:domain && pnpm --filter @moto/db check:sql && pnpm check:assets && pnpm check:examples",
+    "db:check": "pnpm --filter @moto/db check:sql",
+    "seed:templates": "pnpm --filter @moto/db seed:templates",
+    "verify:templates": "pnpm --filter @moto/db verify:templates",
+    "seed:store": "pnpm --filter @moto/db seed:store",
+    "verify:providers": "pnpm --filter @moto/worker verify:providers",
+    "check:examples": "pnpm --filter @moto/db seed:dry && pnpm --filter @moto/db seed:templates:dry && pnpm --filter @moto/db seed:store:dry",
+    "setup:local": "node scripts/setup-local.mjs",
+    "db:deploy": "pnpm --filter @moto/db exec prisma migrate deploy",
+    "db:init": "pnpm db:deploy && pnpm db:rls && pnpm seed:workflows && pnpm seed:templates && pnpm seed:store"
+  },
+  "devDependencies": {
+    "bullmq": "^5.34.2",
+    "ioredis": "^5.4.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.2.2"
+  }
+}

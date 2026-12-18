@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: moto
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run pnpm setup:local}
+      POSTGRES_DB: motoidea
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moto -d motoidea"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["127.0.0.1:56379:6379"]
+    volumes: ["redisdata:/data"]
+
+  # 覆盖镜像时需兼容 Bitnami 的启动脚本、环境变量和数据路径。
+  minio:
+    image: ${MOTO_MINIO_IMAGE:-bitnamilegacy/minio@sha256:451fe6858cb770cc9d0e77ba811ce287420f781c7c1b806a386f6896471a349c}
+    profiles: ["storage"]
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:-${S3_ACCESS_KEY:-minioadmin}}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:-${S3_SECRET_KEY:-minioadmin}}
+      MINIO_DEFAULT_BUCKETS: ${S3_BUCKET:-motoidea}
+    ports: ["127.0.0.1:${MINIO_API_PORT:-9000}:9000", "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"]
+    volumes: ["miniodata:/bitnami/minio/data"]
+
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    profiles: ["app"]
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql://moto:${POSTGRES_PASSWORD}@postgres:5432/motoidea?schema=public
+      REDIS_URL: redis://redis:6379
+      LOCAL_UPLOAD_DIR: /data/uploads
+    volumes: ["uploads:/data/uploads"]
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  worker:
+    build: { context: ., dockerfile: apps/worker/Dockerfile }
+    profiles: ["app"]
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql://moto:${POSTGRES_PASSWORD}@postgres:5432/motoidea?schema=public
+      REDIS_URL: redis://redis:6379
+      LOCAL_UPLOAD_DIR: /data/uploads
+    volumes: ["uploads:/data/uploads"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:
+  uploads:

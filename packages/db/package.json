@@ -1,0 +1,30 @@
+{
+  "name": "@moto/db",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "rls": "tsx scripts/apply-rls.ts",
+    "seed:workflows": "tsx scripts/seed-workflows.ts",
+    "typecheck": "tsc --noEmit",
+    "check:sql": "node scripts/check-sql-consistency.mjs",
+    "seed:dry": "tsx scripts/seed-workflows.ts --dry",
+    "seed:templates": "tsx scripts/seed-templates.ts",
+    "seed:templates:dry": "tsx scripts/seed-templates.ts --dry",
+    "verify:templates": "tsx scripts/verify-templates.ts",
+    "seed:store": "tsx scripts/seed-store.ts",
+    "seed:store:dry": "tsx scripts/seed-store.ts --dry"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.2.2",
+    "@prisma/client": "^5.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "prisma": "^5.22.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

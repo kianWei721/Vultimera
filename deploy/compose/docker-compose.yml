@@ -1,0 +1,100 @@
+# motoidea 私有化生产编排（T26，无外网可独立运行）
+# 用法：docker compose -f compose/docker-compose.yml --env-file .env up -d
+
+services:
+  postgres:
+    image: ${MOTO_PG_IMAGE:-postgres:16-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-moto}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-motoidea}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-moto} -d $${POSTGRES_DB:-motoidea}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  redis:
+    image: ${MOTO_REDIS_IMAGE:-redis:7-alpine}
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    # 覆盖镜像时需兼容 Bitnami 的启动脚本、环境变量和数据路径。
+    image: ${MOTO_MINIO_IMAGE:-bitnamilegacy/minio@sha256:451fe6858cb770cc9d0e77ba811ce287420f781c7c1b806a386f6896471a349c}
+    profiles: ["storage"]
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:-${S3_ACCESS_KEY:-minioadmin}}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:-${S3_SECRET_KEY:-minioadmin}}
+      MINIO_DEFAULT_BUCKETS: ${S3_BUCKET:-motoidea}
+    ports:
+      - "127.0.0.1:${MINIO_API_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - miniodata:/bitnami/minio/data
+
+  web:
+    image: motoidea/web:${MOTO_VERSION:-1.0.0}
+    restart: unless-stopped
+    env_file:
+      - path: ${MOTO_ENV_FILE:-../.env}
+        required: false
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-moto}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-motoidea}?schema=public
+      REDIS_URL: redis://redis:6379
+      LOCAL_UPLOAD_DIR: /var/lib/motoidea/uploads
+      LICENSE_FILE: /etc/motoidea/license.lic
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    volumes:
+      - uploaddata:/var/lib/motoidea/uploads
+      - ../license.lic:/etc/motoidea/license.lic:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      start_period: 25s
+      retries: 6
+
+  worker:
+    image: motoidea/worker:${MOTO_VERSION:-1.0.0}
+    restart: unless-stopped
+    env_file:
+      - path: ${MOTO_ENV_FILE:-../.env}
+        required: false
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-moto}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-motoidea}?schema=public
+      REDIS_URL: redis://redis:6379
+      LICENSE_FILE: /etc/motoidea/license.lic
+    volumes:
+      - uploaddata:/var/lib/motoidea/uploads
+      - ../license.lic:/etc/motoidea/license.lic:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  redisdata:
+  uploaddata:
+  miniodata:

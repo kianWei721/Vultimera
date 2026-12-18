@@ -1,0 +1,6 @@
+apiVersion: v2
+name: motoidea
+description: motoidea 医美 AI 人像素材工厂私有化 Helm Chart（多租户 + 异步队列 + 离线 License）
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

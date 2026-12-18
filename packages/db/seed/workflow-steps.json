@@ -1,0 +1,2570 @@
+{
+  "meta": {
+    "totalSteps": 73,
+    "edition": "Vultimera Studio Studies",
+    "source": "Original examples for the open-source edition"
+  },
+  "scenePool": [],
+  "posePool": [],
+  "workflows": [
+    {
+      "id": "social-showcase-case",
+      "title": "日光头像",
+      "theme": "用低饱和色彩表现真实肌肤纹理",
+      "builtInVersion": "1.0.0",
+      "stepCount": 3,
+      "steps": [
+        {
+          "stepId": "social-showcase-case-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [
+            "已获授权的成人肖像"
+          ],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "半身头像系列。用低饱和色彩表现真实肌肤纹理。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为浅杏色无缝纸，采用窗格侧光，突出半身头像。",
+              "以浅杏色无缝纸为主环境，用窗格侧光描出半身头像的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "social-showcase-case-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "social-showcase-case-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "半身头像系列。用低饱和色彩表现真实肌肤纹理。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为浅杏色无缝纸，采用窗格侧光，突出半身头像。",
+              "以浅杏色无缝纸为主环境，用窗格侧光描出半身头像的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "social-showcase-case-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "侧光特写",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "social-showcase-case-view-2"
+          ],
+          "inputSlots": [
+            "STEP 2 参考画面"
+          ],
+          "visiblePrompt": "保持眼睛与发丝清晰，靠近主体拍摄自然放松的侧光特写。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "半身头像系列。用低饱和色彩表现真实肌肤纹理。保持眼睛与发丝清晰，靠近主体拍摄自然放松的侧光特写。",
+            "sceneCandidates": [
+              "场景为浅杏色无缝纸，采用窗格侧光，突出半身头像。",
+              "以浅杏色无缝纸为主环境，用窗格侧光描出半身头像的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "让视线落在窗外，肩部自然下沉。",
+              "轻轻抬起下颌，目光平视前方。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cyan-study",
+      "title": "青瓷与水",
+      "theme": "让细小的釉面开片与清澈涟漪形成对照",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "cyan-study-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "青瓷杯系列。让细小的釉面开片与清澈涟漪形成对照。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为淡青陶板，采用水面反光，突出青瓷杯。",
+              "以淡青陶板为主环境，用水面反光描出青瓷杯的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "cyan-study-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "cyan-study-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "青瓷杯系列。让细小的釉面开片与清澈涟漪形成对照。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为淡青陶板，采用水面反光，突出青瓷杯。",
+              "以淡青陶板为主环境，用水面反光描出青瓷杯的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "cyan-study-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "cyan-study-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "青瓷杯系列。让细小的釉面开片与清澈涟漪形成对照。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为淡青陶板，采用水面反光，突出青瓷杯。",
+              "以淡青陶板为主环境，用水面反光描出青瓷杯的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "cyan-study-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "cyan-study-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": null,
+            "sceneCandidates": [
+              "场景为淡青陶板，采用水面反光，突出青瓷杯。",
+              "以淡青陶板为主环境，用水面反光描出青瓷杯的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "cyan-study-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "cyan-study-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "青瓷杯系列。让细小的釉面开片与清澈涟漪形成对照。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为淡青陶板，采用水面反光，突出青瓷杯。",
+              "以淡青陶板为主环境，用水面反光描出青瓷杯的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "title": "白色展廊",
+      "theme": "用墙面反射柔化物体的背光面",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "gallery-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "石膏几何体系列。用墙面反射柔化物体的背光面。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为拱形陈列室，采用天窗漫射光，突出石膏几何体。",
+              "以拱形陈列室为主环境，用天窗漫射光描出石膏几何体的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "gallery-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "gallery-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "石膏几何体系列。用墙面反射柔化物体的背光面。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为拱形陈列室，采用天窗漫射光，突出石膏几何体。",
+              "以拱形陈列室为主环境，用天窗漫射光描出石膏几何体的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "gallery-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "gallery-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "石膏几何体系列。用墙面反射柔化物体的背光面。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为拱形陈列室，采用天窗漫射光，突出石膏几何体。",
+              "以拱形陈列室为主环境，用天窗漫射光描出石膏几何体的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "gallery-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "gallery-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": null,
+            "sceneCandidates": [
+              "场景为拱形陈列室，采用天窗漫射光，突出石膏几何体。",
+              "以拱形陈列室为主环境，用天窗漫射光描出石膏几何体的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "gallery-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "gallery-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "石膏几何体系列。用墙面反射柔化物体的背光面。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为拱形陈列室，采用天窗漫射光，突出石膏几何体。",
+              "以拱形陈列室为主环境，用天窗漫射光描出石膏几何体的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "editorial",
+      "title": "时装印样",
+      "theme": "通过面料褶皱表现垂坠感",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "editorial-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "虚构成年模特系列。通过面料褶皱表现垂坠感。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为暗红丝绒幕，采用带柔光箱的主光，突出虚构成年模特。",
+              "以暗红丝绒幕为主环境，用带柔光箱的主光描出虚构成年模特的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "editorial-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "editorial-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "虚构成年模特系列。通过面料褶皱表现垂坠感。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为暗红丝绒幕，采用带柔光箱的主光，突出虚构成年模特。",
+              "以暗红丝绒幕为主环境，用带柔光箱的主光描出虚构成年模特的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "editorial-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "editorial-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "虚构成年模特系列。通过面料褶皱表现垂坠感。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为暗红丝绒幕，采用带柔光箱的主光，突出虚构成年模特。",
+              "以暗红丝绒幕为主环境，用带柔光箱的主光描出虚构成年模特的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "editorial-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "editorial-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": null,
+            "sceneCandidates": [
+              "场景为暗红丝绒幕，采用带柔光箱的主光，突出虚构成年模特。",
+              "以暗红丝绒幕为主环境，用带柔光箱的主光描出虚构成年模特的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "editorial-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "editorial-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "虚构成年模特系列。通过面料褶皱表现垂坠感。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为暗红丝绒幕，采用带柔光箱的主光，突出虚构成年模特。",
+              "以暗红丝绒幕为主环境，用带柔光箱的主光描出虚构成年模特的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "botany",
+      "title": "植物图鉴",
+      "theme": "保留卷曲叶缘的细节和清晰叶脉",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "botany-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "一片蕨叶系列。保留卷曲叶缘的细节和清晰叶脉。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为手工纤维纸，采用斜上方日光，突出一片蕨叶。",
+              "以手工纤维纸为主环境，用斜上方日光描出一片蕨叶的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "botany-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "botany-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "一片蕨叶系列。保留卷曲叶缘的细节和清晰叶脉。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为手工纤维纸，采用斜上方日光，突出一片蕨叶。",
+              "以手工纤维纸为主环境，用斜上方日光描出一片蕨叶的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "botany-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "botany-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "一片蕨叶系列。保留卷曲叶缘的细节和清晰叶脉。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为手工纤维纸，采用斜上方日光，突出一片蕨叶。",
+              "以手工纤维纸为主环境，用斜上方日光描出一片蕨叶的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "botany-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "botany-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": null,
+            "sceneCandidates": [
+              "场景为手工纤维纸，采用斜上方日光，突出一片蕨叶。",
+              "以手工纤维纸为主环境，用斜上方日光描出一片蕨叶的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "botany-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "botany-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "一片蕨叶系列。保留卷曲叶缘的细节和清晰叶脉。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为手工纤维纸，采用斜上方日光，突出一片蕨叶。",
+              "以手工纤维纸为主环境，用斜上方日光描出一片蕨叶的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fragrance",
+      "title": "香氛广告",
+      "theme": "勾勒透明厚底和液体折射",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "fragrance-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "无标识玻璃瓶系列。勾勒透明厚底和液体折射。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为浅灰石台，采用狭长发光板，突出无标识玻璃瓶。",
+              "以浅灰石台为主环境，用狭长发光板描出无标识玻璃瓶的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "fragrance-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "fragrance-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "无标识玻璃瓶系列。勾勒透明厚底和液体折射。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为浅灰石台，采用狭长发光板，突出无标识玻璃瓶。",
+              "以浅灰石台为主环境，用狭长发光板描出无标识玻璃瓶的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "fragrance-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "fragrance-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "无标识玻璃瓶系列。勾勒透明厚底和液体折射。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为浅灰石台，采用狭长发光板，突出无标识玻璃瓶。",
+              "以浅灰石台为主环境，用狭长发光板描出无标识玻璃瓶的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "fragrance-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "fragrance-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": null,
+            "sceneCandidates": [
+              "场景为浅灰石台，采用狭长发光板，突出无标识玻璃瓶。",
+              "以浅灰石台为主环境，用狭长发光板描出无标识玻璃瓶的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "fragrance-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "fragrance-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "无标识玻璃瓶系列。勾勒透明厚底和液体折射。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为浅灰石台，采用狭长发光板，突出无标识玻璃瓶。",
+              "以浅灰石台为主环境，用狭长发光板描出无标识玻璃瓶的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ceramics",
+      "title": "陶艺档案",
+      "theme": "保留指纹、细砂与不规则的边沿",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "ceramics-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "手捏陶器系列。保留指纹、细砂与不规则的边沿。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为原木工作台，采用午后的暖光，突出手捏陶器。",
+              "以原木工作台为主环境，用午后的暖光描出手捏陶器的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "ceramics-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "ceramics-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "手捏陶器系列。保留指纹、细砂与不规则的边沿。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为原木工作台，采用午后的暖光，突出手捏陶器。",
+              "以原木工作台为主环境，用午后的暖光描出手捏陶器的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "ceramics-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "ceramics-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "手捏陶器系列。保留指纹、细砂与不规则的边沿。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为原木工作台，采用午后的暖光，突出手捏陶器。",
+              "以原木工作台为主环境，用午后的暖光描出手捏陶器的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "ceramics-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "ceramics-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": null,
+            "sceneCandidates": [
+              "场景为原木工作台，采用午后的暖光，突出手捏陶器。",
+              "以原木工作台为主环境，用午后的暖光描出手捏陶器的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "ceramics-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "ceramics-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "手捏陶器系列。保留指纹、细砂与不规则的边沿。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为原木工作台，采用午后的暖光，突出手捏陶器。",
+              "以原木工作台为主环境，用午后的暖光描出手捏陶器的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ink",
+      "title": "墨水实验",
+      "theme": "凝固墨水缓慢扩散的分叉轮廓",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "ink-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "群青色墨滴系列。凝固墨水缓慢扩散的分叉轮廓。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为无色透明水槽，采用冷白背光，突出群青色墨滴。",
+              "以无色透明水槽为主环境，用冷白背光描出群青色墨滴的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "ink-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "ink-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "群青色墨滴系列。凝固墨水缓慢扩散的分叉轮廓。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为无色透明水槽，采用冷白背光，突出群青色墨滴。",
+              "以无色透明水槽为主环境，用冷白背光描出群青色墨滴的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "ink-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "ink-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "群青色墨滴系列。凝固墨水缓慢扩散的分叉轮廓。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为无色透明水槽，采用冷白背光，突出群青色墨滴。",
+              "以无色透明水槽为主环境，用冷白背光描出群青色墨滴的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "ink-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "ink-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": null,
+            "sceneCandidates": [
+              "场景为无色透明水槽，采用冷白背光，突出群青色墨滴。",
+              "以无色透明水槽为主环境，用冷白背光描出群青色墨滴的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "ink-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "ink-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "群青色墨滴系列。凝固墨水缓慢扩散的分叉轮廓。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为无色透明水槽，采用冷白背光，突出群青色墨滴。",
+              "以无色透明水槽为主环境，用冷白背光描出群青色墨滴的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "title": "折纸造型",
+      "theme": "让折痕方向和逐层阴影清楚可辨",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "paper-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "折纸飞鸟系列。让折痕方向和逐层阴影清楚可辨。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为纯白卡纸，采用低角度轮廓光，突出折纸飞鸟。",
+              "以纯白卡纸为主环境，用低角度轮廓光描出折纸飞鸟的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "paper-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "paper-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "折纸飞鸟系列。让折痕方向和逐层阴影清楚可辨。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为纯白卡纸，采用低角度轮廓光，突出折纸飞鸟。",
+              "以纯白卡纸为主环境，用低角度轮廓光描出折纸飞鸟的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "paper-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "paper-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "折纸飞鸟系列。让折痕方向和逐层阴影清楚可辨。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为纯白卡纸，采用低角度轮廓光，突出折纸飞鸟。",
+              "以纯白卡纸为主环境，用低角度轮廓光描出折纸飞鸟的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "paper-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "paper-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": null,
+            "sceneCandidates": [
+              "场景为纯白卡纸，采用低角度轮廓光，突出折纸飞鸟。",
+              "以纯白卡纸为主环境，用低角度轮廓光描出折纸飞鸟的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "paper-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "paper-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "折纸飞鸟系列。让折痕方向和逐层阴影清楚可辨。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为纯白卡纸，采用低角度轮廓光，突出折纸飞鸟。",
+              "以纯白卡纸为主环境，用低角度轮廓光描出折纸飞鸟的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "庭院晨光",
+      "theme": "营造小尺度空间的静谧纵深",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "garden-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "石质长凳系列。营造小尺度空间的静谧纵深。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为灰砖围墙，采用穿过枝叶的晨光，突出石质长凳。",
+              "以灰砖围墙为主环境，用穿过枝叶的晨光描出石质长凳的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "garden-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "garden-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "石质长凳系列。营造小尺度空间的静谧纵深。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为灰砖围墙，采用穿过枝叶的晨光，突出石质长凳。",
+              "以灰砖围墙为主环境，用穿过枝叶的晨光描出石质长凳的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "garden-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "garden-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "石质长凳系列。营造小尺度空间的静谧纵深。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为灰砖围墙，采用穿过枝叶的晨光，突出石质长凳。",
+              "以灰砖围墙为主环境，用穿过枝叶的晨光描出石质长凳的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "garden-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "garden-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": null,
+            "sceneCandidates": [
+              "场景为灰砖围墙，采用穿过枝叶的晨光，突出石质长凳。",
+              "以灰砖围墙为主环境，用穿过枝叶的晨光描出石质长凳的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "garden-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "garden-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "石质长凳系列。营造小尺度空间的静谧纵深。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为灰砖围墙，采用穿过枝叶的晨光，突出石质长凳。",
+              "以灰砖围墙为主环境，用穿过枝叶的晨光描出石质长凳的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "optics",
+      "title": "色散研究",
+      "theme": "保留细窄连续的色散光谱",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "optics-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "三棱镜系列。保留细窄连续的色散光谱。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为雾面亚克力，采用细束白光，突出三棱镜。",
+              "以雾面亚克力为主环境，用细束白光描出三棱镜的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "optics-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "optics-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "三棱镜系列。保留细窄连续的色散光谱。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为雾面亚克力，采用细束白光，突出三棱镜。",
+              "以雾面亚克力为主环境，用细束白光描出三棱镜的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "optics-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "optics-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "三棱镜系列。保留细窄连续的色散光谱。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为雾面亚克力，采用细束白光，突出三棱镜。",
+              "以雾面亚克力为主环境，用细束白光描出三棱镜的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "optics-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "optics-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "三棱镜系列。保留细窄连续的色散光谱。拉远镜头展示周围空间，主体仍是视觉中心。",
+            "sceneCandidates": [
+              "场景为雾面亚克力，采用细束白光，突出三棱镜。",
+              "以雾面亚克力为主环境，用细束白光描出三棱镜的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "optics-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "optics-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "三棱镜系列。保留细窄连续的色散光谱。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为雾面亚克力，采用细束白光，突出三棱镜。",
+              "以雾面亚克力为主环境，用细束白光描出三棱镜的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "title": "精密器物",
+      "theme": "区分磨砂金属和镜面反射",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "watch-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "无品牌机械腕表系列。区分磨砂金属和镜面反射。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为深蓝织物，采用双侧条形灯，突出无品牌机械腕表。",
+              "以深蓝织物为主环境，用双侧条形灯描出无品牌机械腕表的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "watch-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "watch-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "无品牌机械腕表系列。区分磨砂金属和镜面反射。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为深蓝织物，采用双侧条形灯，突出无品牌机械腕表。",
+              "以深蓝织物为主环境，用双侧条形灯描出无品牌机械腕表的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "watch-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "watch-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "无品牌机械腕表系列。区分磨砂金属和镜面反射。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为深蓝织物，采用双侧条形灯，突出无品牌机械腕表。",
+              "以深蓝织物为主环境，用双侧条形灯描出无品牌机械腕表的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "watch-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "watch-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "无品牌机械腕表系列。区分磨砂金属和镜面反射。拉远镜头展示周围空间，主体仍是视觉中心。",
+            "sceneCandidates": [
+              "场景为深蓝织物，采用双侧条形灯，突出无品牌机械腕表。",
+              "以深蓝织物为主环境，用双侧条形灯描出无品牌机械腕表的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "watch-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "watch-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "无品牌机械腕表系列。区分磨砂金属和镜面反射。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为深蓝织物，采用双侧条形灯，突出无品牌机械腕表。",
+              "以深蓝织物为主环境，用双侧条形灯描出无品牌机械腕表的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "coffee",
+      "title": "咖啡静物",
+      "theme": "保持杯口椭圆的透视和蒸汽的透明度",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "coffee-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "陶杯和蒸汽系列。保持杯口椭圆的透视和蒸汽的透明度。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为胡桃木桌，采用柔和顶光，突出陶杯和蒸汽。",
+              "以胡桃木桌为主环境，用柔和顶光描出陶杯和蒸汽的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "coffee-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "coffee-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "陶杯和蒸汽系列。保持杯口椭圆的透视和蒸汽的透明度。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为胡桃木桌，采用柔和顶光，突出陶杯和蒸汽。",
+              "以胡桃木桌为主环境，用柔和顶光描出陶杯和蒸汽的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "coffee-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "coffee-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "陶杯和蒸汽系列。保持杯口椭圆的透视和蒸汽的透明度。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为胡桃木桌，采用柔和顶光，突出陶杯和蒸汽。",
+              "以胡桃木桌为主环境，用柔和顶光描出陶杯和蒸汽的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "coffee-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "coffee-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "陶杯和蒸汽系列。保持杯口椭圆的透视和蒸汽的透明度。拉远镜头展示周围空间，主体仍是视觉中心。",
+            "sceneCandidates": [
+              "场景为胡桃木桌，采用柔和顶光，突出陶杯和蒸汽。",
+              "以胡桃木桌为主环境，用柔和顶光描出陶杯和蒸汽的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "coffee-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "coffee-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "陶杯和蒸汽系列。保持杯口椭圆的透视和蒸汽的透明度。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为胡桃木桌，采用柔和顶光，突出陶杯和蒸汽。",
+              "以胡桃木桌为主环境，用柔和顶光描出陶杯和蒸汽的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "stone",
+      "title": "矿物标本",
+      "theme": "以微距细节呈现晶体断面和内含物",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "stone-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "紫水晶簇系列。以微距细节呈现晶体断面和内含物。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为炭黑背景布，采用右侧硬光，突出紫水晶簇。",
+              "以炭黑背景布为主环境，用右侧硬光描出紫水晶簇的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "stone-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "stone-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "紫水晶簇系列。以微距细节呈现晶体断面和内含物。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为炭黑背景布，采用右侧硬光，突出紫水晶簇。",
+              "以炭黑背景布为主环境，用右侧硬光描出紫水晶簇的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "stone-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "stone-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "紫水晶簇系列。以微距细节呈现晶体断面和内含物。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为炭黑背景布，采用右侧硬光，突出紫水晶簇。",
+              "以炭黑背景布为主环境，用右侧硬光描出紫水晶簇的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "stone-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "stone-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "紫水晶簇系列。以微距细节呈现晶体断面和内含物。拉远镜头展示周围空间，主体仍是视觉中心。",
+            "sceneCandidates": [
+              "场景为炭黑背景布，采用右侧硬光，突出紫水晶簇。",
+              "以炭黑背景布为主环境，用右侧硬光描出紫水晶簇的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "stone-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "stone-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "紫水晶簇系列。以微距细节呈现晶体断面和内含物。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为炭黑背景布，采用右侧硬光，突出紫水晶簇。",
+              "以炭黑背景布为主环境，用右侧硬光描出紫水晶簇的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "建筑光影",
+      "theme": "利用重复的踏步和投影组织视觉节奏",
+      "builtInVersion": "1.0.0",
+      "stepCount": 5,
+      "steps": [
+        {
+          "stepId": "architecture-view-1",
+          "index": 1,
+          "sequence": "STEP 1",
+          "title": "构图基准",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [],
+          "inputSlots": [],
+          "visiblePrompt": "以平视中景建立主体比例、色调和完整轮廓。保留主体四周的呼吸空间。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "几何楼梯系列。利用重复的踏步和投影组织视觉节奏。以平视中景建立主体比例、色调和完整轮廓。",
+            "sceneCandidates": [
+              "场景为砂岩庭院，采用傍晚低位阳光，突出几何楼梯。",
+              "以砂岩庭院为主环境，用傍晚低位阳光描出几何楼梯的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "保留主体四周的呼吸空间。",
+              "略微调整镜头高度，保留主体四周的呼吸空间，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "architecture-view-2",
+          "index": 2,
+          "sequence": "STEP 2",
+          "title": "角度变化",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "architecture-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "延续参考图中的主体特征，向右改变约三十度视角。使相邻表面形成清晰的亮暗层次。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "几何楼梯系列。利用重复的踏步和投影组织视觉节奏。延续参考图中的主体特征，向右改变约三十度视角。",
+            "sceneCandidates": [
+              "场景为砂岩庭院，采用傍晚低位阳光，突出几何楼梯。",
+              "以砂岩庭院为主环境，用傍晚低位阳光描出几何楼梯的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "使相邻表面形成清晰的亮暗层次。",
+              "略微调整镜头高度，使相邻表面形成清晰的亮暗层次，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "architecture-view-3",
+          "index": 3,
+          "sequence": "STEP 3",
+          "title": "细节视图",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "architecture-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "向主体靠近，保留光线方向和材质。用斜向构图呈现最有辨识度的局部纹理。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "几何楼梯系列。利用重复的踏步和投影组织视觉节奏。向主体靠近，保留光线方向和材质。",
+            "sceneCandidates": [
+              "场景为砂岩庭院，采用傍晚低位阳光，突出几何楼梯。",
+              "以砂岩庭院为主环境，用傍晚低位阳光描出几何楼梯的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "用斜向构图呈现最有辨识度的局部纹理。",
+              "略微调整镜头高度，用斜向构图呈现最有辨识度的局部纹理，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "architecture-view-4",
+          "index": 4,
+          "sequence": "STEP 4",
+          "title": "环境关系",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "architecture-view-1"
+          ],
+          "inputSlots": [
+            "STEP 1 参考画面"
+          ],
+          "visiblePrompt": "拉远镜头展示周围空间，主体仍是视觉中心。利用前景边缘引导视线。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "几何楼梯系列。利用重复的踏步和投影组织视觉节奏。拉远镜头展示周围空间，主体仍是视觉中心。",
+            "sceneCandidates": [
+              "场景为砂岩庭院，采用傍晚低位阳光，突出几何楼梯。",
+              "以砂岩庭院为主环境，用傍晚低位阳光描出几何楼梯的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "利用前景边缘引导视线。",
+              "略微调整镜头高度，利用前景边缘引导视线，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        },
+        {
+          "stepId": "architecture-view-5",
+          "index": 5,
+          "sequence": "STEP 5",
+          "title": "成片排版",
+          "stepKind": "generate",
+          "modelId": "gpt-image-2",
+          "modelRouteId": "reasoning-special-main",
+          "aspectRatio": "3:4",
+          "imageSize": "2K",
+          "generateCount": 1,
+          "dependsOn": [
+            "architecture-view-4"
+          ],
+          "inputSlots": [
+            "STEP 4 参考画面"
+          ],
+          "visiblePrompt": "合成同系列的竖幅封面，保持材质和色彩一致。上方留出干净空间，不绘制文字或水印。",
+          "hasServerPrompt": false,
+          "serverPrompt": null,
+          "confidence": "original",
+          "recovered": {
+            "instruction": "几何楼梯系列。利用重复的踏步和投影组织视觉节奏。合成同系列的竖幅封面，保持材质和色彩一致。",
+            "sceneCandidates": [
+              "场景为砂岩庭院，采用傍晚低位阳光，突出几何楼梯。",
+              "以砂岩庭院为主环境，用傍晚低位阳光描出几何楼梯的轮廓，控制反差。"
+            ],
+            "poseCandidates": [
+              "上方留出干净空间，不绘制文字或水印。",
+              "略微调整镜头高度，上方留出干净空间，不绘制文字或水印，避免不自然的形变。"
+            ],
+            "composed": true
+          }
+        }
+      ]
+    }
+  ]
+}

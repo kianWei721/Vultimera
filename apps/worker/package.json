@@ -1,0 +1,27 @@
+{
+  "name": "@moto/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "verify:providers": "tsx scripts/verify-providers.ts"
+  },
+  "dependencies": {
+    "@moto/db": "workspace:*",
+    "@moto/domain": "workspace:*",
+    "@moto/shared": "workspace:*",
+    "bullmq": "^5.34.2",
+    "ioredis": "^5.4.1",
+    "undici": "^6.20.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4",
+    "@types/node": "^22.9.0"
+  }
+}

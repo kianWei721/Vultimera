@@ -1,0 +1,253 @@
+.page {
+  /* 以参考图 1672 × 941 为基准，宽高任一受限时保留合理的输入尺寸。 */
+  --u: clamp(.75px, min(.05981vw, .10627dvh), 1.42px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 100dvh;
+  padding: 4.3em 3.72vw 2.2em;
+  background: #dcdcf3;
+  color: #0d0e32;
+  font-size: calc(20 * var(--u));
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color-scheme: light;
+}
+.page ::selection { background: #d1cdff; color: #170b6c; }
+.page :focus-visible { outline: 2px solid #392bd6; outline-offset: 3px; }
+
+.header, .brand, .language, .footer { display: flex; align-items: center; }
+.header {
+  position: absolute;
+  z-index: 1;
+  inset: 1.33em 1.6em auto 1.95em;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.brand, .language { pointer-events: auto; }
+.brand { gap: .7em; color: #07070b; }
+.brand img { width: 4.3em; }
+.brand span {
+  font: 900 2em/1 "Arial Black", Arial, sans-serif;
+  transform: translateY(-.13em);
+  letter-spacing: -.035em;
+}
+.language {
+  position: relative;
+  gap: .58em;
+  min-height: max(40px, 2em);
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.language svg { width: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.language svg:last-of-type { width: .86em; stroke-width: 2; stroke-linecap: round; }
+.language select { position: absolute; inset: 0; width: 100%; cursor: pointer; opacity: 0; }
+.language:focus-within { outline: 2px solid #392bd6; outline-offset: 3px; border-radius: .25em; }
+
+.backdrop { position: fixed; z-index: -1; inset: 0; overflow: hidden; }
+.scene {
+  position: absolute;
+  top: 15%;
+  left: 30%;
+  width: max(100%, 177.58dvh);
+  transform: translate(-30%, -15%);
+}
+.scene img { width: 100%; height: auto; }
+.water { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.scan { position: absolute; mix-blend-mode: screen; pointer-events: none; }
+.control {
+  position: absolute;
+  top: 1.7em;
+  left: 44%;
+  display: grid;
+  place-items: center;
+  width: max(40px, 2.2em);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ffffffc2;
+  background: #ffffff80;
+  transition: opacity .2s;
+}
+@media (hover: hover) {
+  .control { opacity: 0; }
+  .backdrop:hover .control, .control:focus-visible { opacity: 1; }
+}
+.slogan {
+  position: absolute;
+  left: 2.3em;
+  bottom: 2.4em;
+  color: #090923;
+  text-shadow: 0 1px 5px #fff9;
+}
+.slogan p:first-child:not(:lang(en)) {
+  font: 600 1.72em/1.4 "Songti SC", STSong, SimSun, serif;
+  letter-spacing: .08em;
+}
+.slogan p[lang="en"] { margin-top: .45em; font-size: .78em; font-weight: 500; letter-spacing: .53em; }
+
+.column { width: calc(584 * var(--u)); }
+/* 注册协议位于表单内，留出与登录页页脚等高的位置，切换时保持卡片对齐。 */
+@media (min-width: 960px) {
+  .column[data-register] { padding-bottom: 3.4em; }
+  .column[data-register] .panel { padding-block: 2.05em 1.9em; }
+}
+.panel {
+  position: relative;
+  isolation: isolate;
+  min-height: 34.3em;
+  padding: 3.1em 2.7em 3.05em 3.25em;
+  border-radius: 3.45em;
+  border: max(1.5px, .105em) solid rgba(255,255,255,.85);
+  background:
+    radial-gradient(ellipse at 48% 50%, #f9f9ffa1, #f6f6ff47 56%, transparent 85%),
+    radial-gradient(ellipse at 99% 54%, #f7f8ff77, transparent 50%),
+    radial-gradient(ellipse 71% 21% at 80% 96%, #b4a9de82, transparent),
+    linear-gradient(143deg, #f1f4ff48 6%, #afb4d960 28%, #dad7ee4f 54%, #a9aed269 85%, #e1dafa65);
+  box-shadow:
+    1.05em 1.3em 2.8em -.7em #312e6752,
+    0 0 1.6em .1em #d0cffa77,
+    inset .16em .15em .28em #fff,
+    inset -.18em -.18em .32em #fff,
+    inset 0 0 .85em .26em #c3c4f482,
+    inset 0 0 2em .3em #fff9;
+  backdrop-filter: blur(18px);
+}
+
+/* 玻璃沿边折射与几处高光分开绘制，表单展开时圆角和反光仍贴合。 */
+.panel::before, .panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -.1em;
+  border-radius: inherit;
+}
+.panel::before {
+  padding: .6em;
+  background:
+    radial-gradient(ellipse 8% 13% at 93% 9%, transparent 61%, #fff 70%, #899ada7a 76%, #fff 84%, transparent 95%),
+    radial-gradient(ellipse 10% 12% at 9% 90%, transparent 63%, #fff 73%, #b0b6ff 78%, #fff 83%, transparent 93%),
+    radial-gradient(ellipse 12% 14% at 92% 89%, transparent 63%, #fff 66%, #ddbff894 72%, white 77%, transparent 84%),
+    linear-gradient(35deg, transparent 1%, #fff 8%, #eacfff 9%, #fff 11%, transparent 15% 86%, #fff 89%, #a7b4fb 91%, white 92%, #d1ccfd 94%),
+    conic-gradient(from 5deg, #fff0, white 7deg, #b5b2f078 24deg, white 33deg, #fff0 47deg 74deg, white 98deg,
+      #ddd6ff 115deg, #fff 136deg, #a2aff6 144deg, white 147deg, #fff0 163deg, #fff 171deg, transparent 190deg,
+      #d1bfff 207deg, white 212deg, #fff 221deg, #91cff677 230deg, white 236deg, #fff0 252deg,
+      white 267deg, transparent 282deg, white 295deg, #e0d6ff 303deg, white 322deg, #fff0 344deg, white 351deg, transparent);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  box-shadow: inset 0 0 0 .09em #fff, inset 0 0 .12em .21em #b9bfe77d, inset 0 0 .12em .32em #fff9;
+}
+.panel::after {
+  background:
+    radial-gradient(ellipse 6% 9% at 98% 28%, white 9%, #fffb 30%, transparent),
+    radial-gradient(ellipse 12% 12% at 96% 94%, #fff 3%, #fff9 31%, #fff0 72%),
+    radial-gradient(ellipse 2% 5% at 1.5% 85%, #fff 6%, #b2eaff80 35%, transparent 73%),
+    radial-gradient(ellipse 10% 2% at 66% 99%, #fff 1%, #b7deff60 32%, transparent 76%),
+    radial-gradient(ellipse 9% 2% at 95% 93%, white, transparent),
+    radial-gradient(ellipse 3% 7% at 95% 93%, white, transparent),
+    radial-gradient(ellipse 2% 9% at 98% 9%, white 15%, transparent),
+    radial-gradient(ellipse 9% 2% at 92% 1.5%, white 8%, transparent),
+    radial-gradient(ellipse 2% 8% at 4% 92%, white, transparent),
+    radial-gradient(ellipse 3% 10% at 100% 59%, white 5%, transparent),
+    radial-gradient(ellipse 7% 2% at 71% 1%, #fff 3%, transparent),
+    radial-gradient(ellipse 9% 3% at 14% 98%, #fff 8%, transparent),
+    radial-gradient(ellipse 5% 8% at 0 28%, white 2%, transparent),
+    radial-gradient(ellipse 4% 10% at 0 82%, #edfaff 8%, transparent),
+    radial-gradient(ellipse 8% 9% at 8% 10%, #fff9, transparent);
+}
+.panel h1 { font-size: 2.8em; line-height: 1.22; font-weight: 700; letter-spacing: .04em; transform: translateY(.04em); }
+.subtitle { font-size: 1.22em; line-height: 1.55; letter-spacing: .035em; }
+.panel:lang(en) h1 { font-size: 2.55em; letter-spacing: -.04em; }
+.subtitle:lang(en) { font-size: 1.03em; letter-spacing: 0; }
+.panel[data-recovery] .subtitle { font-size: 1.08em; margin-top: .25em; letter-spacing: .015em; }
+.panel[data-recovery]:lang(en) .subtitle { font-size: 1em; letter-spacing: 0; }
+.footer { justify-content: center; margin-top: 1em; letter-spacing: .025em; }
+.footer a { padding: .45em 1em; }
+.footer a:hover { text-decoration: underline; }
+.footer::before { content: ""; height: .88em; width: 1px; background: #52577e40; }
+.footer a:first-child { order: -1; }
+
+@media (min-width: 960px) and (max-aspect-ratio: 3/2) {
+  .brand { font-size: 12px; }
+  .header { top: .75em; }
+  .scene { top: 0; transform: translateX(-30%); left: 26%; width: min(164vw, 177.58dvh); }
+  .backdrop { background: #e6e5fc; }
+  .scene { mask-image: linear-gradient(#000 86%, transparent); }
+  .column { width: min(44vw, 29.2em); }
+  .slogan { font-size: 13px; }
+}
+@media (min-width: 960px) and (min-aspect-ratio: 21/10) {
+  .scene { top: 0; transform: translateX(-30%); }
+  .page { padding-right: 8vw; }
+}
+@media (max-width: 959px) {
+  .page {
+    --u: .78px;
+    /* 下巴在原图宽度的 29% 高处，卡片与脸部至少留出 1% 图宽。 */
+    --portrait-space: clamp(max(140px, 32px + 30vw), 100svh - 535px, 31svh);
+    justify-content: center;
+    padding: var(--portrait-space) 16px 16px;
+  }
+  .header { inset: 12px 5% auto; align-items: center; }
+  .brand { gap: 7px; }
+  .brand img { width: 45px; }
+  .brand span { font-size: 22px; }
+  .language { font-size: 14px; gap: .35em; }
+  .backdrop { position: absolute; background: linear-gradient(#e3e2f9, #dad8f4 58%, #e7e7fb); }
+  .scene {
+    width: max(100%, (var(--portrait-space) - 32px) * 3.15);
+    top: 32px;
+    left: min(0px, 42% - (var(--portrait-space) - 32px) * .945);
+    transform: none;
+  }
+  .scene { mask-image: linear-gradient(transparent, #000 10%, #000 65%, transparent); }
+  .scan, .slogan { display: none; }
+  .control { left: auto; right: 5%; top: 60px; width: 36px; }
+  .column { width: min(100%, 430px); }
+  .panel {
+    min-height: 0;
+    padding: 2em clamp(20px, 6vw, 42px);
+    border-radius: 2.45em;
+    background-color: #efeffaaa;
+  }
+  .panel h1, .panel:lang(en) h1 { font-size: 2.18em; }
+  .panel[data-recovery] .subtitle { font-size: 1em; }
+  .subtitle { font-size: 1.04em; margin-top: .28em; letter-spacing: .01em; }
+  .footer { font-size: 14px; margin-top: .8em; }
+}
+@media (max-width: 370px) {
+  .page { padding-inline: 10px; }
+  .brand img { width: 36px; }
+  .brand span { font-size: 19px; }
+  .language { font-size: 13px; }
+  .subtitle { font-size: .94em; }
+  .panel { padding: 1.7em 1.2em; }
+}
+@media (max-width: 639px) and (max-height: 699px) {
+  .page { padding-bottom: 4px; }
+  .panel { padding-block: 1.35em; }
+  .footer { margin-top: .5em; }
+}
+@media (min-width: 640px) and (max-width: 959px) and (min-aspect-ratio: 9/10) {
+  .page { justify-content: flex-end; padding: 60px 3vw 8px; }
+  .column { width: min(49vw, 380px); }
+  .control { left: 40%; top: 14px; }
+  .panel { padding: 1.6em 1.4em; }
+  .scene { width: max(108vw, 920px, 130svh); left: min(-8vw, 24vw - 276px, 24vw - 39svh); }
+}
+
+/* 协议窄屏采用整页滚动，长文从人像下方开始。 */
+@media (max-width: 959px) {
+  .page[data-reading] {
+    --portrait-space: clamp(max(155px, 32px + 30vw), 26svh, 290px);
+    justify-content: center;
+    padding-block: var(--portrait-space) 18px;
+  }
+  .page[data-reading] .scene {
+    width: max(100%, (var(--portrait-space) - 32px) * 3.15);
+    left: min(0px, 42% - (var(--portrait-space) - 32px) * .945);
+  }
+  .page[data-reading] .control { left: auto; top: 60px; right: 5%; }
+}

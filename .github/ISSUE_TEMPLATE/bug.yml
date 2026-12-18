@@ -1,0 +1,25 @@
+name: 问题反馈
+description: 提交可复现的功能问题，安全问题请通过 SECURITY.md 私下报告
+title: "[Bug] "
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 如何复现
+      description: 请使用合成数据，删除密钥、账号、验证码和个人影像。
+      placeholder: 从打开哪个页面或执行哪条命令开始？
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 预期和实际结果
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      placeholder: 提交号、操作系统、Node.js、pnpm、浏览器
+    validations:
+      required: true

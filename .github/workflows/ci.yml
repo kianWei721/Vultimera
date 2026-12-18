@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build and verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      E2E_BASE_URL: http://127.0.0.1:3027
+      ISOLATION_BASE_URL: http://127.0.0.1:3027
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Initialize isolated local services
+        run: |
+          pnpm setup:local
+          docker compose up -d --wait postgres redis
+          pnpm db:generate
+          pnpm db:init
+      - name: Check types, tests, SQL and examples
+        run: pnpm check
+      - name: Build and check static assets
+        run: |
+          pnpm build
+          pnpm check:assets
+      - name: Verify credits, tenant isolation and workflows
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm --filter @moto/web exec next start -H 127.0.0.1 -p 3027 &
+          web=$!
+          trap 'kill "$web" 2>/dev/null || true' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 10 -fsS "$E2E_BASE_URL/api/health" -o /dev/null
+          pnpm test:credits
+          pnpm test:isolation | tee "$RUNNER_TEMP/isolation.log"
+          grep -Eq '跳过 0([^0-9]|$)' "$RUNNER_TEMP/isolation.log"
+          pnpm test:e2e
+      - name: Stop local services
+        if: always() && hashFiles('.env') != ''
+        run: docker compose down

@@ -1,0 +1,35 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "motoidea.fullname" . }}-migrate-{{ .Release.Revision }}
+  labels:
+    {{- include "motoidea.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "0"
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: "{{ .Values.image.web.repository }}:{{ .Values.image.web.tag }}"
+          imagePullPolicy: {{ .Values.image.web.pullPolicy }}
+          command:
+            - sh
+            - -ec
+            - |
+              pnpm --filter @moto/db exec prisma migrate deploy
+              for step in db:rls seed:workflows seed:templates seed:store; do
+                pnpm "$step" || {
+                  echo "错误：$step 执行失败，终止数据库初始化" >&2
+                  exit 1
+                }
+              done
+          envFrom:
+            - configMapRef:
+                name: {{ include "motoidea.fullname" . }}-config
+            - secretRef:
+                name: {{ .Values.secrets.existingSecret }}

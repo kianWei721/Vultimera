@@ -1,0 +1,17 @@
+name: 功能建议
+description: 说明想解决的问题及使用场景
+title: "[Feature] "
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景和遇到的困难
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期望结果
+      description: 请用可验证的例子描述，勿包含个人信息或私有素材。
+    validations:
+      required: true

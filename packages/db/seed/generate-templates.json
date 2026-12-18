@@ -1,0 +1,548 @@
+{
+  "templates": [
+    {
+      "id": "studio-social-showcase-case",
+      "name": "日光头像",
+      "summary": "用低饱和色彩表现真实肌肤纹理",
+      "systemPrompt": "请创作一幅半身头像的摄影习作。以浅杏色无缝纸为背景，采用窗格侧光。用低饱和色彩表现真实肌肤纹理。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 160,
+      "prompts": [
+        {
+          "id": "social-showcase-case-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "social-showcase-case-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-cyan-study",
+      "name": "青瓷与水",
+      "summary": "让细小的釉面开片与清澈涟漪形成对照",
+      "systemPrompt": "请创作一幅青瓷杯的摄影习作。以淡青陶板为背景，采用水面反光。让细小的釉面开片与清澈涟漪形成对照。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 150,
+      "prompts": [
+        {
+          "id": "cyan-study-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "cyan-study-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-gallery",
+      "name": "白色展廊",
+      "summary": "用墙面反射柔化物体的背光面",
+      "systemPrompt": "请创作一幅石膏几何体的摄影习作。以拱形陈列室为背景，采用天窗漫射光。用墙面反射柔化物体的背光面。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 140,
+      "prompts": [
+        {
+          "id": "gallery-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "gallery-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-editorial",
+      "name": "时装印样",
+      "summary": "通过面料褶皱表现垂坠感",
+      "systemPrompt": "请创作一幅虚构成年模特的摄影习作。以暗红丝绒幕为背景，采用带柔光箱的主光。通过面料褶皱表现垂坠感。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 130,
+      "prompts": [
+        {
+          "id": "editorial-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "editorial-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-botany",
+      "name": "植物图鉴",
+      "summary": "保留卷曲叶缘的细节和清晰叶脉",
+      "systemPrompt": "请创作一幅一片蕨叶的摄影习作。以手工纤维纸为背景，采用斜上方日光。保留卷曲叶缘的细节和清晰叶脉。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 120,
+      "prompts": [
+        {
+          "id": "botany-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "botany-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-fragrance",
+      "name": "香氛广告",
+      "summary": "勾勒透明厚底和液体折射",
+      "systemPrompt": "请创作一幅无标识玻璃瓶的摄影习作。以浅灰石台为背景，采用狭长发光板。勾勒透明厚底和液体折射。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 110,
+      "prompts": [
+        {
+          "id": "fragrance-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "fragrance-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-ceramics",
+      "name": "陶艺档案",
+      "summary": "保留指纹、细砂与不规则的边沿",
+      "systemPrompt": "请创作一幅手捏陶器的摄影习作。以原木工作台为背景，采用午后的暖光。保留指纹、细砂与不规则的边沿。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 100,
+      "prompts": [
+        {
+          "id": "ceramics-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "ceramics-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-ink",
+      "name": "墨水实验",
+      "summary": "凝固墨水缓慢扩散的分叉轮廓",
+      "systemPrompt": "请创作一幅群青色墨滴的摄影习作。以无色透明水槽为背景，采用冷白背光。凝固墨水缓慢扩散的分叉轮廓。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 90,
+      "prompts": [
+        {
+          "id": "ink-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "ink-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-paper",
+      "name": "折纸造型",
+      "summary": "让折痕方向和逐层阴影清楚可辨",
+      "systemPrompt": "请创作一幅折纸飞鸟的摄影习作。以纯白卡纸为背景，采用低角度轮廓光。让折痕方向和逐层阴影清楚可辨。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 80,
+      "prompts": [
+        {
+          "id": "paper-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "paper-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-garden",
+      "name": "庭院晨光",
+      "summary": "营造小尺度空间的静谧纵深",
+      "systemPrompt": "请创作一幅石质长凳的摄影习作。以灰砖围墙为背景，采用穿过枝叶的晨光。营造小尺度空间的静谧纵深。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 70,
+      "prompts": [
+        {
+          "id": "garden-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "garden-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-optics",
+      "name": "色散研究",
+      "summary": "保留细窄连续的色散光谱",
+      "systemPrompt": "请创作一幅三棱镜的摄影习作。以雾面亚克力为背景，采用细束白光。保留细窄连续的色散光谱。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 60,
+      "prompts": [
+        {
+          "id": "optics-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "optics-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-watch",
+      "name": "精密器物",
+      "summary": "区分磨砂金属和镜面反射",
+      "systemPrompt": "请创作一幅无品牌机械腕表的摄影习作。以深蓝织物为背景，采用双侧条形灯。区分磨砂金属和镜面反射。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 50,
+      "prompts": [
+        {
+          "id": "watch-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "watch-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-coffee",
+      "name": "咖啡静物",
+      "summary": "保持杯口椭圆的透视和蒸汽的透明度",
+      "systemPrompt": "请创作一幅陶杯和蒸汽的摄影习作。以胡桃木桌为背景，采用柔和顶光。保持杯口椭圆的透视和蒸汽的透明度。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 40,
+      "prompts": [
+        {
+          "id": "coffee-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "coffee-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-stone",
+      "name": "矿物标本",
+      "summary": "以微距细节呈现晶体断面和内含物",
+      "systemPrompt": "请创作一幅紫水晶簇的摄影习作。以炭黑背景布为背景，采用右侧硬光。以微距细节呈现晶体断面和内含物。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 30,
+      "prompts": [
+        {
+          "id": "stone-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "stone-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-architecture",
+      "name": "建筑光影",
+      "summary": "利用重复的踏步和投影组织视觉节奏",
+      "systemPrompt": "请创作一幅几何楼梯的摄影习作。以砂岩庭院为背景，采用傍晚低位阳光。利用重复的踏步和投影组织视觉节奏。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 20,
+      "prompts": [
+        {
+          "id": "architecture-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "architecture-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    },
+    {
+      "id": "studio-linen",
+      "name": "亚麻织物",
+      "summary": "用手工缝线展现织物的质感",
+      "systemPrompt": "请创作一幅亚麻餐巾的摄影习作。以细纹台布为背景，采用午后散射光。用手工缝线展现织物的质感。采用自然透视，控制高光，避免画面中的文字和商标。",
+      "recommendedModel": null,
+      "recommendedAspectRatio": "3:4",
+      "recommendedImageSize": "2K",
+      "referenceImageSlots": 1,
+      "requiredReferenceImages": 0,
+      "hideSystemPrompt": true,
+      "requiresReferenceImage": false,
+      "allowUserPromptInput": true,
+      "lockModel": false,
+      "lockAspectRatio": false,
+      "lockImageSize": false,
+      "promptPlaceholder": "描述画面、颜色或光线",
+      "coverImage": null,
+      "scope": "system",
+      "enabled": true,
+      "sortWeight": 10,
+      "prompts": [
+        {
+          "id": "linen-soft",
+          "label": "柔和",
+          "prompt": "降低背景反差，让亮部自然过渡到中间调。"
+        },
+        {
+          "id": "linen-sharp",
+          "label": "清晰",
+          "prompt": "加深局部阴影，强调主体边缘和材质细节。"
+        }
+      ]
+    }
+  ]
+}
