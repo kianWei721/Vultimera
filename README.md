@@ -1,3 +1,5 @@
+**简体中文** · [English](README.en.md)
+
 ![Vultimera · A studio for AI image workflows](docs/cover.svg)
 
 [![CI](https://github.com/kianWei721/Vultimera/actions/workflows/ci.yml/badge.svg)](https://github.com/kianWei721/Vultimera/actions/workflows/ci.yml)
@@ -30,7 +32,7 @@
 
 ## 快速开始
 
-准备 Node.js 24、pnpm 9.12.0 和支持 `--wait` 的 Docker Compose v2。在**新的本地开发环境**执行以下命令。
+准备 Node.js 24、pnpm 9.12.0 和支持 `--wait` 的 Docker Compose v2。在**新的本地开发环境**执行以下命令。先确认终端里的 `DATABASE_URL` 和 `REDIS_URL` 没有指向已有服务。直接执行下方初始化命令，无需预先复制 `.env.example`。
 
 ```sh
 git clone https://github.com/kianWei721/Vultimera.git
@@ -43,7 +45,9 @@ pnpm db:init
 pnpm dev:web
 ```
 
-打开 [登录页](http://localhost:3000/login)。无云服务凭据时可以预览登录、注册、找回密码和协议页面，并按下节运行模拟流程。真实注册需要已配置的验证码通道。接好模型后，在另一个终端执行 `pnpm dev:worker` 消费队列，或使用 `pnpm dev` 同时启动两个进程。
+打开 [登录页](http://localhost:3000/login)，右上角可切换简体中文和英文。登录、注册和找回密码表单重新加载后默认显示中文。工作台和示例工作流目前主要使用中文。
+
+无云服务凭据时可以预览登录、注册、找回密码和协议页面，并按下节运行模拟流程。真实注册需要已配置的验证码通道，短信仅支持中国大陆手机号。新账号还需生成权限和积分才能出图。接好模型后，在另一个终端执行 `pnpm dev:worker` 消费队列，或使用 `pnpm dev` 同时启动两个进程。
 
 - `pnpm setup:local` 生成随机数据库口令和会话密钥，写入 Git 忽略的 `.env` 与 `packages/db/.env`。遇到已有配置会退出。更换数据库口令时须同步两份连接配置和数据库角色。
 - PostgreSQL 16 和 Redis 7 仅在本机的 `55432`、`56379` 端口提供服务。默认文件目录为 `.local-uploads/`。

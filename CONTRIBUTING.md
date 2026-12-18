@@ -1,3 +1,5 @@
+**简体中文** · [English](CONTRIBUTING.en.md)
+
 # 参与 Vultimera
 
 感谢你愿意帮团队把影像工作流做得更好。修复问题、补充测试、改善文档和贡献原创示例都很有价值。普通问题请在 [Issues](https://github.com/kianWei721/Vultimera/issues) 说明复现步骤。安全问题请阅读 [SECURITY.md](SECURITY.md)。

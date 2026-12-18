@@ -1,0 +1,25 @@
+name: Bug report (English)
+description: Report a reproducible issue. For security concerns, please use the private reporting channel in SECURITY.en.md.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Use synthetic data. Remove credentials, account details, verification codes, and personal images.
+      placeholder: Which page did you open or command did you run first?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Commit, operating system, Node.js, pnpm, browser
+    validations:
+      required: true

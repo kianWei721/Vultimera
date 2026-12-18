@@ -1,0 +1,17 @@
+name: Feature request (English)
+description: Describe the problem you want to solve and who would benefit.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Use case and current difficulty
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+      description: Give a testable example without personal data or private assets.
+    validations:
+      required: true
