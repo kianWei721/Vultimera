@@ -1,5 +1,5 @@
 import { createCipheriv } from "node:crypto"
-import { describe, expect, it } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { verifyWechatNotify } from "./wechat-pay"
 import { platformHeaders, wechatConfig, wechatOrder } from "./wechat-pay.test-fixtures"
 
@@ -50,12 +50,27 @@ describe("微信支付通知验签与解密", () => {
     expect(() => verifyWechatNotify(wechatConfig, headers, body)).toThrow(expect.objectContaining({ status: 401 }))
   })
 
-  it.each([-301, 301])("签名正确但时间偏差 %i 秒时拒绝", (offset) => {
-    const body = encryptedNotification()
-    const timestamp = Math.floor(Date.now() / 1_000) + offset
-    expect(() => verifyWechatNotify(wechatConfig, platformHeaders(body, timestamp), body)).toThrow(
-      expect.objectContaining({ status: 401 }),
-    )
+  describe("通知时间窗口", () => {
+    beforeEach(() => {
+      // 签名和验签必须读取同一秒，避免运行跨秒时把 301 秒偏差缩成 300 秒。
+      vi.useFakeTimers({ toFake: ["Date"] })
+      vi.setSystemTime(new Date("2026-01-01T00:00:00.999Z"))
+    })
+    afterEach(() => { vi.useRealTimers() })
+
+    it.each([-300, 300])("签名正确且时间偏差 %i 秒时接受", (offset) => {
+      const body = encryptedNotification()
+      const timestamp = Math.floor(Date.now() / 1_000) + offset
+      expect(verifyWechatNotify(wechatConfig, platformHeaders(body, timestamp), body)).toMatchObject(transaction)
+    })
+
+    it.each([-301, 301])("签名正确但时间偏差 %i 秒时拒绝", (offset) => {
+      const body = encryptedNotification()
+      const timestamp = Math.floor(Date.now() / 1_000) + offset
+      expect(() => verifyWechatNotify(wechatConfig, platformHeaders(body, timestamp), body)).toThrow(
+        expect.objectContaining({ status: 401 }),
+      )
+    })
   })
 
   it("平台签名正确但 GCM 认证标签被篡改时拒绝", () => {
